@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News &amp; Events — St. Stephen Catholic School</title>
+    <meta
+      name="description"
+      content="All the latest news, achievements and events from St. Stephen Catholic School, Gatundu North."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: "#0D1B2A",
+                800: "#112236",
+                700: "#163050",
+                600: "#1B3D62",
+              },
+              gold: { DEFAULT: "#C8962A", light: "#E8B84B", pale: "#FDF3DC" },
+              cream: "#FAF7F2",
+              slate2: "#4A5568",
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ['"DM Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --navy: #0d1b2a;
+        --gold: #c8962a;
+        --gold-light: #e8b84b;
+        --cream: #faf7f2;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--navy);
+      }
+      .gold-line {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        border-radius: 2px;
+      }
+      @media (min-width: 1024px) {
+        .nav-scrolled {
+          background: rgba(14, 35, 23, 0.97) !important;
+          box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+          backdrop-filter: blur(6px);
+        }
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #c9a64a;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+      #mobile-menu {
+        transition:
+          max-height 0.35s ease,
+          opacity 0.35s ease;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+      }
+      #mobile-menu.open {
+        max-height: 720px;
+        opacity: 1;
+      }
+
+      .page-header {
+        background:
+          radial-gradient(
+            circle at 15% 20%,
+            rgba(200, 150, 42, 0.18),
+            transparent 45%
+          ),
+          linear-gradient(160deg, #0d1b2a 0%, #112236 55%, #163050 100%);
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: fadeInUp 0.6s ease forwards;
+      }
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          rgba(200, 150, 42, 0.08) 25%,
+          rgba(200, 150, 42, 0.15) 37%,
+          rgba(200, 150, 42, 0.08) 63%
+        );
+        background-size: 400% 100%;
+        animation: shimmer 1.4s ease infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0 50%;
+        }
+      }
+      .whatsapp-float {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 999;
+      }
+      .whatsapp-btn {
+        width: 56px;
+        height: 56px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      /* News page specific */
+      .chip {
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .chip.is-active {
+        background: var(--navy);
+        color: #fff;
+        border-color: var(--navy);
+      }
+      .news-card {
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -12px rgba(13, 27, 42, 0.18);
+      }
+      .news-card .card-img {
+        transition: transform 0.6s ease;
+      }
+      .news-card:hover .card-img {
+        transform: scale(1.05);
+      }
+      .clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      #search-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(200, 150, 42, 0.25);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================
+      TOP CONTACT BAR (mobile only)
+    ============================= -->
+    <div class="lg:hidden bg-[#123B25] text-white">
+      <div
+        class="px-4 py-2 flex items-center gap-4 overflow-x-auto text-[11px] whitespace-nowrap no-scrollbar"
+      >
+        <div class="flex items-center gap-1.5">
+          <svg
+            class="w-3.5 h-3.5 text-[#E0BE73] flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          Kairi, Gatundu North, Kiambu County
+        </div>
+        <div class="flex items-center gap-1.5">
+          <svg
+            class="w-3.5 h-3.5 text-[#E0BE73] flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a2 2 0 011.21-.502l4.493 1.498a2 2 0 012 1.897V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+            />
+          </svg>
+          Phone number coming soon
+        </div>
+        <div class="flex items-center gap-1.5">
+          <svg
+            class="w-3.5 h-3.5 text-[#E0BE73] flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+          Email not publicly listed
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================
+      NAVIGATION
+    ============================= -->
+    <nav
+      id="navbar"
+      aria-label="Primary navigation"
+      class="sticky lg:fixed top-0 left-0 right-0 z-50 bg-white lg:bg-transparent shadow-sm lg:shadow-none transition-all duration-300 py-3 lg:py-5"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 lg:px-6 flex items-center justify-between"
+      >
+        <a href="index.html" class="flex items-center gap-3 group">
+          <svg
+            class="w-11 h-12 lg:w-10 lg:h-11 flex-shrink-0"
+            viewBox="0 0 100 116"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="St. Stephen Catholic School crest"
+          >
+            <path
+              d="M50 2 L94 16 V56 C94 88 74 104 50 114 C26 104 6 88 6 56 V16 Z"
+              fill="#123B25"
+              stroke="#C9A64A"
+              stroke-width="2.5"
+            />
+            <path
+              d="M50 12 L86 23 V56 C86 82 70 96 50 105 C30 96 14 82 14 56 V23 Z"
+              fill="#0E2317"
+            />
+            <path
+              d="M50 26 V56 M40 34 H60 M50 26 L42 34 M50 26 L58 34"
+              stroke="#C9A64A"
+              stroke-width="3"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <path
+              d="M28 68 C28 63 34 60 40 62 V78 C34 76 28 78 28 82 Z M72 68 C72 63 66 60 60 62 V78 C66 76 72 78 72 82 Z"
+              fill="#C9A64A"
+            />
+            <rect x="18" y="90" width="64" height="14" rx="2" fill="#C9A64A" />
+          </svg>
+          <div>
+            <div
+              class="text-[#0E2317] lg:text-white font-serif font-bold text-lg leading-tight transition-colors"
+            >
+              St. Stephen
+            </div>
+            <div
+              class="text-[#1B4D30] lg:text-white/75 text-[11px] lg:text-xs tracking-[0.15em] uppercase font-semibold transition-colors"
+            >
+              Catholic School
+            </div>
+            <div
+              class="lg:hidden text-[#C9A64A] text-[11px] italic font-medium"
+            >
+              Faith. Excellence. Character.
+            </div>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-7">
+          <a
+            href="index.html"
+            class="nav-link text-white/90 hover:text-[#C9A64A] text-sm font-medium transition-colors"
+            >Home</a
+          >
+          <a
+            href="about.html"
+            class="nav-link text-white/90 hover:text-[#C9A64A] text-sm font-medium transition-colors"
+            >About Us</a
+          >
+          <a
+            href="academics.html"
+            class="nav-link text-white/90 hover:text-[#C9A64A] text-sm font-medium transition-colors"
+            >Academics</a
+          >
+          <a
+            href="admissions.html"
+            class="nav-link text-white/90 hover:text-[#C9A64A] text-sm font-medium transition-colors"
+            >Admissions</a
+          >
+          <a
+            href="student-life.html"
+            class="nav-link text-white/90 hover:text-[#C9A64A] text-sm font-medium transition-colors"
+            >Student Life</a
+          >
+          <a
+            href="news.html"
+            class="nav-link active text-[#C9A64A] text-sm font-semibold transition-colors"
+            aria-current="page"
+            >News &amp; Events</a
+          >
+          <a
+            href="contact.html"
+            class="nav-link text-white/90 hover:text-[#C9A64A] text-sm font-medium transition-colors"
+            >Contact</a
+          >
+        </div>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a
+            href="login.html"
+            class="text-[#C9A64A] border border-[#C9A64A]/50 px-4 py-2 rounded text-sm font-medium hover:bg-[#C9A64A] hover:text-white transition-all"
+            >Portal Login</a
+          >
+          <a
+            href="admissions.html"
+            class="bg-[#C9A64A] text-white px-5 py-2 rounded text-sm font-semibold hover:bg-[#E0BE73] transition-all shadow-lg"
+            >Join Us</a
+          >
+        </div>
+
+        <button
+          id="menu-btn"
+          type="button"
+          onclick="toggleMenu()"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden bg-[#1B4D30] text-white p-3 rounded-xl"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="lg:hidden bg-white border-t border-[#0E2317]/10 px-4"
+      >
+        <div class="py-4 flex flex-col gap-1">
+          <a
+            href="index.html"
+            onclick="toggleMenu()"
+            class="text-[#0E2317]/90 py-2 text-sm font-medium border-b border-[#0E2317]/5"
+            >Home</a
+          >
+          <a
+            href="about.html"
+            onclick="toggleMenu()"
+            class="text-[#0E2317]/90 py-2 text-sm font-medium border-b border-[#0E2317]/5"
+            >About Us</a
+          >
+          <a
+            href="academics.html"
+            onclick="toggleMenu()"
+            class="text-[#0E2317]/90 py-2 text-sm font-medium border-b border-[#0E2317]/5"
+            >Academics</a
+          >
+          <a
+            href="admissions.html"
+            onclick="toggleMenu()"
+            class="text-[#0E2317]/90 py-2 text-sm font-medium border-b border-[#0E2317]/5"
+            >Admissions</a
+          >
+          <a
+            href="student-life.html"
+            onclick="toggleMenu()"
+            class="text-[#0E2317]/90 py-2 text-sm font-medium border-b border-[#0E2317]/5"
+            >Student Life</a
+          >
+          <a
+            href="news.html"
+            onclick="toggleMenu()"
+            class="text-[#C9A64A] py-2 text-sm font-semibold border-b border-[#0E2317]/5"
+            aria-current="page"
+            >News &amp; Events</a
+          >
+          <a
+            href="contact.html"
+            onclick="toggleMenu()"
+            class="text-[#0E2317]/90 py-2 text-sm font-medium border-b border-[#0E2317]/5"
+            >Contact</a
+          >
+          <div class="flex gap-3 pt-2">
+            <a
+              href="login.html"
+              onclick="toggleMenu()"
+              class="flex-1 text-center border border-[#C9A64A]/50 text-[#C9A64A] py-2 rounded text-sm"
+              >Portal Login</a
+            >
+            <a
+              href="admissions.html"
+              onclick="toggleMenu()"
+              class="flex-1 text-center bg-[#C9A64A] text-white py-2 rounded text-sm font-semibold"
+              >Join Us</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================
+      PAGE HEADER
+    ============================= -->
+    <header class="page-header pt-36 pb-14">
+      <div class="max-w-7xl mx-auto px-6">
+        <span
+          class="inline-block bg-gold/10 text-gold-light text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 border border-gold/30"
+          >Stay Connected</span
+        >
+        <h1
+          class="font-serif text-4xl md:text-5xl font-bold text-white leading-tight max-w-2xl"
+        >
+          News &amp; Events
+        </h1>
+        <div class="gold-line my-5"></div>
+        <p class="text-white/60 max-w-xl leading-relaxed">
+          Stories from our classrooms, chapel and playing fields — the
+          achievements, celebrations and milestones that shape life at St.
+          Stephen Catholic School.
+        </p>
+
+        <!-- Live stats -->
+        <div
+          id="stats-row"
+          class="flex flex-wrap gap-x-10 gap-y-4 mt-10 pt-8 border-t border-white/10"
+        >
+          <div>
+            <div
+              id="stat-total"
+              class="font-serif text-2xl md:text-3xl font-bold text-gold-light"
+            >
+              —
+            </div>
+            <div class="text-white/40 text-xs uppercase tracking-wider mt-1">
+              Stories published
+            </div>
+          </div>
+          <div>
+            <div
+              id="stat-categories"
+              class="font-serif text-2xl md:text-3xl font-bold text-gold-light"
+            >
+              —
+            </div>
+            <div class="text-white/40 text-xs uppercase tracking-wider mt-1">
+              Categories covered
+            </div>
+          </div>
+          <div>
+            <div
+              id="stat-latest"
+              class="font-serif text-2xl md:text-3xl font-bold text-gold-light"
+            >
+              —
+            </div>
+            <div class="text-white/40 text-xs uppercase tracking-wider mt-1">
+              Latest update
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================
+      FILTER BAR
+    ============================= -->
+    <div
+      class="bg-white border-b border-navy/5 sticky top-0 lg:top-0 z-40 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row gap-4 md:items-center md:justify-between"
+      >
+        <div class="relative w-full md:max-w-xs">
+          <svg
+            class="w-4 h-4 text-navy/30 absolute left-3.5 top-1/2 -translate-y-1/2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search stories..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full border border-navy/10 text-sm text-navy placeholder:text-navy/30 bg-cream/60 transition-shadow"
+          />
+        </div>
+        <div
+          id="category-chips"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar"
+        >
+          <!-- chips injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================
+      MAIN CONTENT
+    ============================= -->
+    <main class="bg-cream">
+      <div class="max-w-7xl mx-auto px-6 py-14">
+        <!-- Loading state -->
+        <div id="loading-state" class="space-y-10">
+          <div class="skeleton h-80 w-full rounded-3xl"></div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="skeleton h-72 rounded-2xl"></div>
+            <div class="skeleton h-72 rounded-2xl"></div>
+            <div class="skeleton h-72 rounded-2xl"></div>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="empty-state" class="hidden text-center py-20">
+          <div class="text-5xl mb-4">📰</div>
+          <h3 class="font-serif text-2xl font-bold text-navy mb-2">
+            No stories found
+          </h3>
+          <p class="text-slate2 max-w-md mx-auto mb-6">
+            We couldn't find any news matching your search. Try a different
+            keyword or clear the filters below.
+          </p>
+          <button
+            id="clear-filters-btn"
+            class="bg-navy text-white px-6 py-2.5 rounded font-medium text-sm hover:bg-navy-700 transition-all"
+          >
+            Clear filters
+          </button>
+        </div>
+
+        <!-- Content (hidden until loaded) -->
+        <div id="content-wrap" class="hidden">
+          <!-- Featured article -->
+          <section id="featured-wrap" class="mb-14"></section>
+
+          <div class="grid lg:grid-cols-3 gap-12">
+            <!-- Article grid -->
+            <div class="lg:col-span-2">
+              <div class="flex items-center justify-between mb-6">
+                <h2 class="font-serif text-2xl font-bold text-navy">
+                  Latest Stories
+                </h2>
+                <span
+                  id="results-count"
+                  class="text-slate2 text-xs uppercase tracking-wider"
+                ></span>
+              </div>
+              <div id="article-grid" class="grid sm:grid-cols-2 gap-7"></div>
+              <div class="text-center mt-10">
+                <button
+                  id="load-more-btn"
+                  class="hidden border border-navy/20 text-navy px-8 py-3 rounded font-medium text-sm hover:bg-navy hover:text-white transition-all"
+                >
+                  Load more stories
+                </button>
+              </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="space-y-8">
+              <!-- Events widget -->
+              <div class="bg-navy rounded-3xl p-7">
+                <h3
+                  class="font-serif text-lg font-bold text-white mb-1 flex items-center gap-2"
+                >
+                  <svg
+                    class="w-4 h-4 text-gold-light"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                  Events &amp; Highlights
+                </h3>
+                <p class="text-white/40 text-xs mb-5">
+                  Celebrations, ceremonies and calendar highlights
+                </p>
+                <div id="events-list" class="space-y-4"></div>
+                <p
+                  id="events-empty"
+                  class="hidden text-white/40 text-sm italic"
+                >
+                  No events posted yet — check back soon.
+                </p>
+              </div>
+
+              <!-- Categories widget -->
+              <div class="bg-white rounded-3xl p-7 border border-navy/5">
+                <h3 class="font-serif text-lg font-bold text-navy mb-5">
+                  Browse by Category
+                </h3>
+                <div id="category-list" class="space-y-1"></div>
+              </div>
+
+              <!-- Quick links widget -->
+              <div class="bg-gold-pale rounded-3xl p-7 border border-gold/20">
+                <h3 class="font-serif text-lg font-bold text-navy mb-2">
+                  Never miss an update
+                </h3>
+                <p class="text-slate2 text-sm mb-5 leading-relaxed">
+                  Reach our admissions office directly for the latest
+                  announcements and calendar details.
+                </p>
+                <div class="flex flex-col gap-3">
+                  <a
+                    href="https://wa.me/254700000000?text=Hello%2C%20I%27d%20like%20updates%20on%20school%20news%20and%20events"
+                    target="_blank"
+                    class="flex items-center justify-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded font-medium text-sm hover:opacity-90 transition-all"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                  <a
+                    href="contact.html"
+                    class="flex items-center justify-center gap-2 border border-navy/20 text-navy px-5 py-2.5 rounded font-medium text-sm hover:bg-navy hover:text-white transition-all"
+                  >
+                    Contact the School
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================
+      FOOTER
+    ============================= -->
+    <footer class="bg-navy text-white">
+      <div
+        class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-gold flex items-center justify-center"
+          >
+            <span class="text-white font-serif font-bold text-base">S</span>
+          </div>
+          <div>
+            <div class="text-white font-serif font-bold text-sm leading-tight">
+              St. Stephen Catholic School
+            </div>
+            <div class="text-white/40 text-xs">
+              Gatundu North, Kiambu County
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-6 text-white/50 text-sm">
+          <a href="tel:+254700000000" class="hover:text-gold transition-colors"
+            >+254 700 000 000</a
+          >
+          <a
+            href="mailto:info@ststephencatholicschool.ac.ke"
+            class="hover:text-gold transition-colors"
+            >info@ststephencatholicschool.ac.ke</a
+          >
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div
+          class="max-w-7xl mx-auto px-6 py-4 text-center text-white/30 text-xs"
+        >
+          © 2025 St. Stephen Catholic School, Gatundu North. All rights
+          reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a
+      href="https://wa.me/254700000000?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20a%20recent%20school%20update"
+      target="_blank"
+      class="whatsapp-float"
+    >
+      <div class="whatsapp-btn">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+          />
+        </svg>
+      </div>
+    </a>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        getDocs,
+        query,
+        orderBy,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      import { firebaseConfig } from "./firebase-config.js";
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      // ---- state ----
+      let allArticles = [];
+      let filtered = [];
+      let activeCategory = "All";
+      let searchTerm = "";
+      const PAGE_SIZE = 6;
+      let visibleCount = PAGE_SIZE;
+
+      // ---- element refs ----
+      const loadingState = document.getElementById("loading-state");
+      const emptyState = document.getElementById("empty-state");
+      const contentWrap = document.getElementById("content-wrap");
+      const featuredWrap = document.getElementById("featured-wrap");
+      const articleGrid = document.getElementById("article-grid");
+      const resultsCount = document.getElementById("results-count");
+      const loadMoreBtn = document.getElementById("load-more-btn");
+      const categoryChips = document.getElementById("category-chips");
+      const categoryList = document.getElementById("category-list");
+      const eventsList = document.getElementById("events-list");
+      const eventsEmpty = document.getElementById("events-empty");
+      const searchInput = document.getElementById("search-input");
+      const clearFiltersBtn = document.getElementById("clear-filters-btn");
+      const statTotal = document.getElementById("stat-total");
+      const statCategories = document.getElementById("stat-categories");
+      const statLatest = document.getElementById("stat-latest");
+
+      function escapeHtml(str) {
+        return (str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function getImages(article) {
+        if (Array.isArray(article.images) && article.images.length) {
+          return article.images;
+        }
+        if (article.imageBase64 || article.imageUrl) {
+          return [article.imageBase64 || article.imageUrl];
+        }
+        return [];
+      }
+
+      function formatDate(dateVal, opts) {
+        if (!dateVal) return "";
+        return new Date(dateVal).toLocaleDateString(
+          "en-US",
+          opts || { year: "numeric", month: "long", day: "numeric" },
+        );
+      }
+
+      function readingTime(text) {
+        const words = (text || "").trim().split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.round(words / 200)) + " min read";
+      }
+
+      function excerpt(text, len) {
+        const clean = (text || "").replace(/\s+/g, " ").trim();
+        if (clean.length <= len) return clean;
+        return clean.slice(0, len).replace(/\s+\S*$/, "") + "…";
+      }
+
+      function isEventCategory(cat) {
+        return /event|ceremony|calendar|holiday/i.test(cat || "");
+      }
+
+      // ---- rendering ----
+      function categoryCounts() {
+        const counts = {};
+        allArticles.forEach((a) => {
+          const cat = a.category || "General";
+          counts[cat] = (counts[cat] || 0) + 1;
+        });
+        return counts;
+      }
+
+      function renderChips() {
+        const counts = categoryCounts();
+        const cats = ["All", ...Object.keys(counts).sort()];
+        categoryChips.innerHTML = cats
+          .map(
+            (cat) => `
+            <button
+              type="button"
+              data-cat="${escapeHtml(cat)}"
+              class="chip px-4 py-2 rounded-full text-xs font-semibold border border-navy/10 text-navy/70 hover:border-gold ${cat === activeCategory ? "is-active" : ""}"
+            >${escapeHtml(cat)}${cat === "All" ? "" : ` (${counts[cat]})`}</button>
+          `,
+          )
+          .join("");
+
+        categoryChips.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            visibleCount = PAGE_SIZE;
+            renderChips();
+            renderCategorySidebar();
+            applyFilters();
+          });
+        });
+      }
+
+      function renderCategorySidebar() {
+        const counts = categoryCounts();
+        const cats = Object.keys(counts).sort();
+        if (!cats.length) {
+          categoryList.innerHTML = `<p class="text-slate2 text-sm">No categories yet.</p>`;
+          return;
+        }
+        categoryList.innerHTML = cats
+          .map(
+            (cat) => `
+            <button
+              type="button"
+              data-cat="${escapeHtml(cat)}"
+              class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                cat === activeCategory
+                  ? "bg-navy text-white font-semibold"
+                  : "text-slate2 hover:bg-cream"
+              }"
+            >
+              <span>${escapeHtml(cat)}</span>
+              <span class="text-xs opacity-60">${counts[cat]}</span>
+            </button>
+          `,
+          )
+          .join("");
+
+        categoryList.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            visibleCount = PAGE_SIZE;
+            renderChips();
+            renderCategorySidebar();
+            applyFilters();
+          });
+        });
+      }
+
+      function renderEvents() {
+        const events = allArticles
+          .filter((a) => isEventCategory(a.category))
+          .slice(0, 4);
+        if (!events.length) {
+          eventsList.innerHTML = "";
+          eventsEmpty.classList.remove("hidden");
+          return;
+        }
+        eventsEmpty.classList.add("hidden");
+        eventsList.innerHTML = events
+          .map(
+            (e) => `
+            <a href="news-detail.html?id=${encodeURIComponent(e.id)}" class="flex gap-3 group">
+              <div class="flex-shrink-0 w-12 text-center bg-white/10 rounded-lg py-1.5">
+                <div class="text-gold-light text-xs font-bold uppercase">${formatDate(e.date, { month: "short" })}</div>
+                <div class="text-white text-sm font-bold">${formatDate(e.date, { day: "numeric" })}</div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-white text-sm font-medium leading-snug clamp-2 group-hover:text-gold-light transition-colors">
+                  ${escapeHtml(e.title || "Untitled event")}
+                </div>
+                <div class="text-white/35 text-xs mt-1">${escapeHtml(e.category || "Event")}</div>
+              </div>
+            </a>
+          `,
+          )
+          .join("");
+      }
+
+      function featuredCardHTML(article) {
+        const images = getImages(article);
+        const img = images[0];
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-xl shadow-navy/5 border border-gray-100 grid md:grid-cols-2 fade-in">
+            <div class="h-64 md:h-full bg-navy-800 order-1 md:order-none">
+              ${
+                img
+                  ? `<img src="${img}" alt="${escapeHtml(article.title || "Featured story")}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML=''" />`
+                  : ""
+              }
+            </div>
+            <div class="p-8 md:p-10 flex flex-col justify-center">
+              <span class="inline-flex w-fit items-center gap-1.5 bg-gold-pale text-gold text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-4 border border-gold/20">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1.06A7.002 7.002 0 0117 11a1 1 0 11-2 0 5 5 0 00-4-4.9V8a1 1 0 11-2 0V6.1A5 5 0 005 11a1 1 0 11-2 0 7.002 7.002 0 016-6.94V3a1 1 0 011-1z"/></svg>
+                Featured Story
+              </span>
+              <h3 class="font-serif text-2xl md:text-3xl font-bold text-navy leading-tight mb-3">
+                ${escapeHtml(article.title || "Untitled")}
+              </h3>
+              <p class="text-slate2 leading-relaxed clamp-3 mb-5">
+                ${escapeHtml(excerpt(article.description, 220))}
+              </p>
+              <div class="flex items-center gap-3 text-xs text-slate2/70 mb-6">
+                <span>${formatDate(article.date)}</span>
+                <span class="text-gold">&middot;</span>
+                <span>${readingTime(article.description)}</span>
+              </div>
+              <a
+                href="news-detail.html?id=${encodeURIComponent(article.id)}"
+                class="inline-flex items-center gap-2 w-fit bg-navy text-white px-6 py-3 rounded font-semibold text-sm hover:bg-navy-700 transition-all"
+              >
+                Read Full Story
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      function cardHTML(article) {
+        const images = getImages(article);
+        const img = images[0];
+        return `
+          <article class="news-card bg-white rounded-2xl overflow-hidden shadow-md shadow-navy/5 border border-gray-100 flex flex-col fade-in">
+            <a href="news-detail.html?id=${encodeURIComponent(article.id)}" class="block h-48 overflow-hidden bg-navy-800">
+              ${
+                img
+                  ? `<img src="${img}" alt="${escapeHtml(article.title || "News")}" class="card-img w-full h-full object-cover" onerror="this.parentElement.style.display='none'" />`
+                  : `<div class="w-full h-full flex items-center justify-center text-white/20 text-4xl">📰</div>`
+              }
+            </a>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-gold bg-gold-pale border border-gold/20 px-2.5 py-1 rounded-full">
+                  ${escapeHtml(article.category || "School News")}
+                </span>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-navy leading-snug mb-2 clamp-2">
+                <a href="news-detail.html?id=${encodeURIComponent(article.id)}" class="hover:text-gold transition-colors">
+                  ${escapeHtml(article.title || "Untitled")}
+                </a>
+              </h3>
+              <p class="text-slate2 text-sm leading-relaxed clamp-3 mb-5">
+                ${escapeHtml(excerpt(article.description, 130))}
+              </p>
+              <div class="mt-auto flex items-center justify-between text-xs text-slate2/60 pt-4 border-t border-gray-100">
+                <span>${formatDate(article.date)}</span>
+                <a href="news-detail.html?id=${encodeURIComponent(article.id)}" class="inline-flex items-center gap-1 text-gold font-semibold hover:text-navy transition-colors">
+                  Read More <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function applyFilters() {
+        const term = searchTerm.trim().toLowerCase();
+        filtered = allArticles.filter((a) => {
+          const matchesCategory =
+            activeCategory === "All" ||
+            (a.category || "General") === activeCategory;
+          const matchesSearch =
+            !term ||
+            (a.title || "").toLowerCase().includes(term) ||
+            (a.description || "").toLowerCase().includes(term);
+          return matchesCategory && matchesSearch;
+        });
+        renderResults();
+      }
+
+      function renderResults() {
+        if (!filtered.length) {
+          contentWrap.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          return;
+        }
+        emptyState.classList.add("hidden");
+        contentWrap.classList.remove("hidden");
+
+        const showFeatured = activeCategory === "All" && !searchTerm.trim();
+        const featured = showFeatured ? filtered[0] : null;
+        const rest = showFeatured ? filtered.slice(1) : filtered;
+
+        featuredWrap.innerHTML = featured ? featuredCardHTML(featured) : "";
+
+        const toShow = rest.slice(0, visibleCount);
+        articleGrid.innerHTML = toShow.map(cardHTML).join("");
+
+        resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "story" : "stories"}`;
+
+        if (rest.length > visibleCount) {
+          loadMoreBtn.classList.remove("hidden");
+        } else {
+          loadMoreBtn.classList.add("hidden");
+        }
+      }
+
+      function renderStats() {
+        statTotal.textContent = allArticles.length;
+        statCategories.textContent = Object.keys(categoryCounts()).length;
+        statLatest.textContent = allArticles.length
+          ? formatDate(allArticles[0].date, { month: "short", day: "numeric" })
+          : "—";
+      }
+
+      // ---- events ----
+      searchInput.addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        visibleCount = PAGE_SIZE;
+        renderResults();
+      });
+
+      loadMoreBtn.addEventListener("click", () => {
+        visibleCount += PAGE_SIZE;
+        renderResults();
+      });
+
+      clearFiltersBtn.addEventListener("click", () => {
+        activeCategory = "All";
+        searchTerm = "";
+        searchInput.value = "";
+        visibleCount = PAGE_SIZE;
+        renderChips();
+        renderCategorySidebar();
+        applyFilters();
+      });
+
+      // ---- load data ----
+      async function loadArticles() {
+        try {
+          const q = query(
+            collection(db, "school_news"),
+            orderBy("date", "desc"),
+          );
+          const snap = await getDocs(q);
+          allArticles = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+          loadingState.classList.add("hidden");
+
+          if (!allArticles.length) {
+            emptyState.classList.remove("hidden");
+            emptyState.querySelector("h3").textContent = "No stories yet";
+            emptyState.querySelector("p").textContent =
+              "We haven't published any news yet — please check back soon.";
+            clearFiltersBtn.classList.add("hidden");
+            return;
+          }
+
+          renderStats();
+          renderChips();
+          renderCategorySidebar();
+          renderEvents();
+          applyFilters();
+        } catch (err) {
+          console.error("Error loading news:", err);
+          loadingState.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          emptyState.querySelector("h3").textContent = "Something went wrong";
+          emptyState.querySelector("p").textContent =
+            "We couldn't load news right now. Please refresh the page or try again later.";
+          clearFiltersBtn.classList.add("hidden");
+        }
+      }
+
+      loadArticles();
+    </script>
+
+    <script>
+      const navbar = document.getElementById("navbar");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuButton = document.getElementById("menu-btn");
+
+      function toggleMenu() {
+        const isOpen = mobileMenu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 24) {
+          navbar.classList.add("nav-scrolled");
+        } else {
+          navbar.classList.remove("nav-scrolled");
+        }
+      });
+    </script>
+  </body>
+</html>

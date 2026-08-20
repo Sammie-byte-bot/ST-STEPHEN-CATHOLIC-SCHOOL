@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Login – St. Stephen Catholic School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1F5D42;
+        --forest-deep: #0B2D4D;
+        --gold: #1F5D42;
+        --gold-light: #3C8764;
+        --cream: #F4EDE3;
+        --ink: #0B2D4D;
+        --ink-soft: rgba(90, 83, 96, 0.82);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: var(--cream);
+      }
+
+      /* ═══════════ LAYOUT ═══════════ */
+      .login-wrap {
+        display: grid;
+        grid-template-columns: 1.15fr 460px;
+        min-height: 100vh;
+      }
+      @media (max-width: 900px) {
+        .login-wrap {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+      }
+
+      /* ═══════════ HERO (LEFT / DESKTOP) ═══════════ */
+      .hero-panel {
+        position: relative;
+        background: var(--forest);
+        background-image: url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&q=85");
+        background-size: cover;
+        background-position: center center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .hero-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 34px 40px 0;
+        position: relative;
+        z-index: 3;
+      }
+      .hero-crest {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, var(--gold-light), var(--gold));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 19px;
+        color: var(--forest-deep);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        flex-shrink: 0;
+      }
+      .hero-brand-name {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 19px;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+      .hero-brand-sub {
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        margin-top: 2px;
+      }
+
+      .hero-copy {
+        padding: 26px 40px 0;
+        position: relative;
+        z-index: 3;
+        max-width: 430px;
+      }
+      .hero-copy h1 {
+        font-family: "Playfair Display", serif;
+        font-weight: 800;
+        font-size: 40px;
+        color: #ffffff;
+        margin: 0 0 12px;
+        line-height: 1.15;
+      }
+      .hero-copy p {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14.5px;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .hero-features {
+        padding: 26px 40px 0;
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .feature-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .feature-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(226, 180, 88, 0.16);
+        border: 1px solid rgba(226, 180, 88, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .feature-text-title {
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+      .feature-text-sub {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 11.5px;
+        margin-top: 1px;
+        line-height: 1.4;
+      }
+
+      /* hide inner image now that hero-panel uses a background image */
+      .hero-photo-wrap {
+        display: none;
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 45, 77, 0) 35%,
+          rgba(11, 45, 77, 0.65) 100%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+      /* gold curved seam between photo and the form panel */
+      .hero-panel::after {
+        content: "";
+        position: absolute;
+        top: -14%;
+        right: -22%;
+        width: 74%;
+        height: 138%;
+        border-radius: 50%;
+        border: 6px solid var(--gold);
+        opacity: 0.95;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .hero-footer {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 40px;
+        background: var(--forest-deep);
+      }
+      .hero-footer-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-footer-crest {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--forest-deep);
+        flex-shrink: 0;
+      }
+      .hero-footer-title {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .hero-footer-sub {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 10.5px;
+        margin-top: 1px;
+      }
+      .hero-footer-copy {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 10.5px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      /* ═══════════ MOBILE HERO ═══════════ */
+      .mobile-hero {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .hero-top,
+        .hero-copy,
+        .hero-features,
+        .hero-photo-wrap,
+        .hero-footer {
+          display: none;
+        }
+        .mobile-hero {
+          display: block;
+          background: linear-gradient(
+            150deg,
+            var(--forest),
+            var(--forest-deep)
+          );
+          padding: 30px 24px 26px;
+          text-align: center;
+        }
+        .mobile-hero .hero-crest {
+          margin: 0 auto 10px;
+        }
+        .mobile-hero .hero-brand-name {
+          font-size: 17px;
+        }
+        .mobile-hero .hero-brand-sub {
+          margin-bottom: 14px;
+        }
+        .mobile-hero h1 {
+          font-family: "Playfair Display", serif;
+          font-weight: 800;
+          font-size: 24px;
+          color: #fff;
+          margin: 6px 0 6px;
+        }
+        .mobile-hero p {
+          color: rgba(255, 255, 255, 0.75);
+          font-size: 12.5px;
+          margin: 0 auto;
+          max-width: 300px;
+          line-height: 1.5;
+        }
+      }
+
+      /* ═══════════ FORM PANEL (RIGHT) ═══════════ */
+      .form-panel {
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 44px;
+      }
+      @media (max-width: 900px) {
+        .form-panel {
+          padding: 28px 22px 40px;
+          margin-top: -18px;
+          border-radius: 22px 22px 0 0;
+          position: relative;
+          z-index: 4;
+        }
+      }
+      .form-inner {
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .lock-badge {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(31, 93, 66, 0.14);
+        border: 1px solid rgba(31, 93, 66, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        color: var(--gold);
+      }
+
+      .form-heading {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .form-heading h2 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 24px;
+        color: var(--ink);
+        margin: 0 0 6px;
+      }
+      .form-heading p {
+        color: var(--ink-soft);
+        font-size: 13px;
+        margin: 0;
+      }
+
+      /* role tabs */
+      .role-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        background: rgba(11, 45, 77, 0.05);
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 22px;
+      }
+      .role-card {
+        text-align: center;
+        padding: 8px 4px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        transition: all 0.2s;
+        user-select: none;
+      }
+      .role-card:hover {
+        color: var(--ink);
+      }
+      .role-card.active {
+        background: #ffffff;
+        color: var(--forest);
+        box-shadow: 0 2px 8px rgba(11, 45, 77, 0.12);
+      }
+
+      .field-wrap {
+        margin-bottom: 15px;
+      }
+      .field-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 7px;
+      }
+      .field-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .forgot-link {
+        color: var(--gold);
+        font-size: 11.5px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .forgot-link:hover {
+        text-decoration: underline;
+      }
+      .field-input-wrap {
+        position: relative;
+      }
+      .field-icon {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(11, 45, 77, 0.40);
+        display: flex;
+        align-items: center;
+      }
+      .field-input {
+        width: 100%;
+        background: #ffffff;
+        border: 1.3px solid rgba(11, 45, 77, 0.12);
+        border-radius: 10px;
+        padding: 12px 14px 12px 40px;
+        color: var(--ink);
+        font-size: 13.5px;
+        font-family: "DM Sans", sans-serif;
+        transition: all 0.2s;
+        outline: none;
+      }
+      .field-input::placeholder {
+        color: rgba(23, 40, 31, 0.35);
+      }
+      .field-input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(31, 93, 66, 0.15);
+      }
+      .pw-toggle {
+        position: absolute;
+        right: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: rgba(11, 45, 77, 0.40);
+        display: flex;
+        align-items: center;
+        padding: 0;
+      }
+      .pw-toggle:hover {
+        color: var(--ink);
+      }
+
+      .remember-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .remember-row input {
+        width: 14px;
+        height: 14px;
+        accent-color: var(--gold);
+      }
+      .remember-row span {
+        color: var(--ink-soft);
+        font-size: 12px;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 13px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 700;
+        font-family: "DM Sans", sans-serif;
+        cursor: pointer;
+        letter-spacing: 0.02em;
+        transition: all 0.25s;
+        box-shadow: 0 6px 18px rgba(31, 93, 66, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .login-btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(31, 93, 66, 0.45);
+      }
+      .login-btn:disabled {
+        opacity: 0.75;
+        cursor: not-allowed;
+      }
+      .spinner {
+        width: 15px;
+        height: 15px;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        display: none;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 18px 0;
+        color: rgba(11, 45, 77, 0.40);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(11, 45, 77, 0.10);
+      }
+
+      .google-btn {
+        width: 100%;
+        background: #ffffff;
+        border: 1.3px solid rgba(11, 45, 77, 0.12);
+        border-radius: 10px;
+        padding: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: all 0.2s;
+        font-family: "DM Sans", sans-serif;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .google-btn:hover {
+        border-color: rgba(11, 45, 77, 0.22);
+        background: rgba(23, 40, 31, 0.02);
+      }
+
+      .err-box {
+        display: none;
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 9px;
+        padding: 9px 13px;
+        margin-bottom: 15px;
+        color: #b91c1c;
+        font-size: 12.5px;
+        align-items: center;
+        gap: 8px;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-6px);
+        }
+        40%,
+        80% {
+          transform: translateX(6px);
+        }
+      }
+      .shake {
+        animation: shake 0.4s ease;
+      }
+
+      .form-footer {
+        margin-top: 22px;
+        text-align: center;
+      }
+      .form-footer p {
+        color: var(--ink-soft);
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+      }
+      .form-footer a {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .form-footer a:hover {
+        text-decoration: underline;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .anim-in {
+        animation: fadeSlideUp 0.5s ease both;
+      }
+
+      .portal-trust-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin: 18px 0 20px;
+      }
+      .portal-trust-chip {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 36px;
+        border: 1px solid rgba(31, 93, 66, 0.16);
+        border-radius: 9px;
+        background: rgba(234, 245, 238, 0.72);
+        color: var(--forest);
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .portal-trust-chip span {
+        display: inline-flex;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        background: var(--forest);
+        font-size: 9px;
+      }
+      .portal-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin: 0 0 16px;
+        background: rgba(11, 45, 77, 0.06);
+        color: var(--ink-soft);
+        font-size: 11px;
+      }
+      .portal-status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3C8764;
+        box-shadow: 0 0 0 4px rgba(60, 135, 100, 0.14);
+        flex-shrink: 0;
+      }
+      .strength-wrap {
+        margin-top: -6px;
+        margin-bottom: 14px;
+      }
+      .strength-track {
+        height: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(11, 45, 77, 0.08);
+      }
+      #strength-bar {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: #1F5D42;
+        transition: width 0.25s ease, background 0.25s ease;
+      }
+      #strength-text {
+        display: block;
+        margin-top: 5px;
+        color: var(--ink-soft);
+        font-size: 10px;
+      }
+      .support-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        padding: 12px;
+        border-radius: 12px;
+        color: #ffffff;
+        background: linear-gradient(135deg, #0B2D4D, #123E63);
+        box-shadow: 0 12px 22px rgba(11, 45, 77, 0.16);
+      }
+      .support-icon {
+        display: flex;
+        width: 30px;
+        height: 30px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: rgba(60, 135, 100, 0.34);
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+      .support-card strong {
+        display: block;
+        font-size: 11px;
+      }
+      .support-card span {
+        display: block;
+        margin-top: 2px;
+        color: rgba(255,255,255,0.68);
+        font-size: 10px;
+      }
+      .support-card a {
+        margin-left: auto;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .support-card a:hover { color: #B9E0C7; }
+      .login-btn:focus-visible,
+      .google-btn:focus-visible,
+      .role-card:focus-visible,
+      .pw-toggle:focus-visible,
+      .forgot-link:focus-visible {
+        outline: 3px solid rgba(31, 93, 66, 0.35);
+        outline-offset: 2px;
+      }
+      @media (max-width: 430px) {
+        .portal-trust-row { grid-template-columns: 1fr; }
+        .portal-trust-chip { justify-content: flex-start; padding: 0 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-wrap">
+      <!-- ── LEFT HERO PANEL (desktop) ── -->
+      <div class="hero-panel">
+        <div class="hero-top">
+          <div class="hero-crest">S</div>
+          <div>
+            <div class="hero-brand-name">St. Stephen Catholic</div>
+            <div class="hero-brand-sub">School</div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1>Welcome Back!</h1>
+          <p>Access your account to continue your learning journey</p>
+        </div>
+
+        <div class="hero-features">
+          <div class="feature-row">
+            <div class="feature-icon">🎓</div>
+            <div>
+              <div class="feature-text-title">Secure Access</div>
+              <div class="feature-text-sub">Your data is safe with us</div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">👥</div>
+            <div>
+              <div class="feature-text-title">Personalized Experience</div>
+              <div class="feature-text-sub">
+                Manage your profile and activities
+              </div>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon">📖</div>
+            <div>
+              <div class="feature-text-title">Stay Connected</div>
+              <div class="feature-text-sub">
+                Keep up with school updates and announcements
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&q=85"
+            alt="Students at St. Stephen Catholic School"
+          />
+        </div>
+
+        <div class="hero-footer">
+          <div class="hero-footer-left">
+            <div class="hero-footer-crest">S</div>
+            <div>
+              <div class="hero-footer-title">
+                Nurturing Excellence and Character
+              </div>
+              <div class="hero-footer-sub">St. Stephen Catholic School</div>
+            </div>
+          </div>
+          <div class="hero-footer-copy">
+            © 2026 St. Stephen Catholic School. All rights reserved.
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MOBILE HERO (mobile only) ── -->
+      <div class="mobile-hero">
+        <div class="hero-crest">S</div>
+        <div class="hero-brand-name">St. Stephen Catholic</div>
+        <div class="hero-brand-sub">School</div>
+        <h1>Welcome Back!</h1>
+        <p>Access your account to continue your learning journey</p>
+      </div>
+
+      <!-- ── RIGHT FORM PANEL ── -->
+      <div class="form-panel">
+        <div class="form-inner">
+          <div class="anim-in lock-badge">
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
+              />
+            </svg>
+          </div>
+
+          <div class="anim-in form-heading">
+            <h2>Login to Your Account</h2>
+            <p id="portal-badge-text">
+              Enter your credentials to access your account
+            </p>
+          </div>
+
+          <div class="portal-trust-row anim-in" aria-label="Portal benefits">
+            <div class="portal-trust-chip"><span>✓</span> Secure</div>
+            <div class="portal-trust-chip"><span>✓</span> Role-based</div>
+            <div class="portal-trust-chip"><span>✓</span> Connected</div>
+          </div>
+          <div class="portal-status" aria-live="polite">
+            <span class="portal-status-dot"></span>
+            <span id="portal-status-text">Student portal ready</span>
+          </div>
+
+          <!-- Role selector -->
+          <div class="anim-in role-grid" id="role-grid">
+            <div
+              class="role-card active"
+              onclick="setRole('student', this)"
+              data-role="student"
+            >
+              Student
+            </div>
+            <div
+              class="role-card"
+              onclick="setRole('teacher', this)"
+              data-role="teacher"
+            >
+              Teacher
+            </div>
+            <div
+              class="role-card"
+              onclick="setRole('director', this)"
+              data-role="director"
+            >
+              Director
+            </div>
+          </div>
+
+          <!-- Email field -->
+          <div class="anim-in field-wrap">
+            <div class="field-label-row">
+              <label class="field-label" id="id-label">Email Address</label>
+            </div>
+            <div class="field-input-wrap">
+              <span class="field-icon">
+                <svg
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
+                  />
+                </svg>
+              </span>
+              <input
+                class="field-input"
+                id="id-input"
+                type="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <!-- Password field -->
+          <div class="anim-in field-wrap">
+            <div class="field-label-row">
+              <label class="field-label" id="pw-label">Password</label>
+              <a href="#" class="forgot-link" onclick="handleForgot(event)"
+                >Forgot Password?</a
+              >
+            </div>
+            <div class="field-input-wrap">
+              <span class="field-icon">
+                <svg
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"
+                  />
+                </svg>
+              </span>
+              <input
+                class="field-input"
+                id="pw-input"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button class="pw-toggle" onclick="togglePw()" type="button">
+                <svg
+                  id="eye-icon"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="strength-wrap" aria-live="polite">
+            <div class="strength-track"><div id="strength-bar"></div></div>
+            <span id="strength-text">Use at least 6 characters for your password.</span>
+          </div>
+
+          <!-- Remember me -->
+          <label class="anim-in remember-row">
+            <input type="checkbox" id="remember-me" />
+            <span>Remember me</span>
+          </label>
+
+          <!-- Error message -->
+          <div id="error-msg" class="err-box">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span id="error-text">Please fill in all fields.</span>
+          </div>
+
+          <!-- Login button -->
+          <div class="anim-in">
+            <button class="login-btn" id="login-btn" onclick="handleLogin()">
+              <span id="btn-text">Login</span>
+              <span id="btn-arrow">→</span>
+              <div class="spinner" id="btn-spinner"></div>
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="anim-in divider">or continue with</div>
+
+          <!-- Google login -->
+          <div class="anim-in">
+            <button class="google-btn" onclick="handleGoogleLogin()">
+              <svg width="17" height="17" viewBox="0 0 24 24">
+                <path
+                  fill="#4285F4"
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                />
+              </svg>
+              Continue with Google
+            </button>
+          </div>
+
+          <div class="support-card anim-in">
+            <div class="support-icon">☎</div>
+            <div>
+              <strong>Need help signing in?</strong>
+              <span>Contact the school office for support.</span>
+            </div>
+            <a href="tel:+254723300861">Call</a>
+          </div>
+
+          <!-- Footer -->
+          <div class="anim-in form-footer">
+            <p>Don't have an account? <a href="#">Register here</a></p>
+            <p style="margin-top: 10px">
+              Having trouble? Call the school office
+              <a href="tel:+254723300861">0723 300 861</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      // ═══════════════════════════════════════════
+      // FIREBASE IMPORTS
+      // ═══════════════════════════════════════════
+      import { auth, db } from "./firebase-config.js";
+      import {
+        signInWithEmailAndPassword,
+        GoogleAuthProvider,
+        signInWithPopup,
+        sendPasswordResetEmail,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      import {
+        doc,
+        getDoc,
+        collection,
+        query,
+        where,
+        getDocs,
+        limit,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      // ═══════════════════════════════════════════
+      // ROLE CONFIG
+      // ═══════════════════════════════════════════
+      let currentRole = "student";
+      const ROLE_CONFIG = {
+        student: { label: "Student Portal", portal: "student-portal.html" },
+        teacher: { label: "Teacher Portal", portal: "teacher-portal.html" },
+        director: { label: "Director's Panel", portal: "director.html" },
+      };
+
+      // ═══════════════════════════════════════════
+      // HELPERS
+      // ═══════════════════════════════════════════
+      function showErr(msg) {
+        const e = document.getElementById("error-msg");
+        e.style.display = "flex";
+        document.getElementById("error-text").textContent = msg;
+        document.getElementById("login-btn").classList.add("shake");
+        setTimeout(
+          () => document.getElementById("login-btn").classList.remove("shake"),
+          400,
+        );
+      }
+      function hideErr() {
+        document.getElementById("error-msg").style.display = "none";
+      }
+
+      function setBusy(busy) {
+        document.getElementById("btn-text").textContent = busy
+          ? "Signing in…"
+          : "Login";
+        document.getElementById("btn-arrow").style.display = busy ? "none" : "";
+        document.getElementById("btn-spinner").style.display = busy
+          ? "block"
+          : "none";
+        document.getElementById("login-btn").disabled = busy;
+      }
+
+      // Expose to HTML onclick attributes
+      window.setRole = function (role, el) {
+        currentRole = role;
+        document
+          .querySelectorAll(".role-card")
+          .forEach((c) => c.classList.remove("active"));
+        el.classList.add("active");
+        document.getElementById("portal-badge-text").textContent =
+          "Enter your credentials to access the " + ROLE_CONFIG[role].label;
+        const statusText = document.getElementById("portal-status-text");
+        if (statusText) statusText.textContent = ROLE_CONFIG[role].label + " ready";
+
+        // Update labels based on role for clarity
+        const idLabel = document.getElementById("id-label");
+        const idInput = document.getElementById("id-input");
+        const pwLabel = document.getElementById("pw-label");
+        const pwInput = document.getElementById("pw-input");
+
+        if (role === "student") {
+          idLabel.textContent = "Parent Email Address";
+          idInput.placeholder = "Enter parent email";
+          pwLabel.textContent = "Admission Number";
+          pwInput.placeholder = "e.g. ADM001";
+        } else {
+          idLabel.textContent = "Work Email Address";
+          idInput.placeholder = "Enter your email";
+          pwLabel.textContent = "Password";
+          pwInput.placeholder = "Enter your password";
+        }
+        hideErr();
+      };
+
+      window.togglePw = function () {
+        const inp = document.getElementById("pw-input");
+        const eyeIcon = document.getElementById("eye-icon");
+        const showing = inp.type === "password";
+        inp.type = showing ? "text" : "password";
+        // Swap the icon to an "eye-slash" style when the value is visible
+        eyeIcon.innerHTML = showing
+          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />'
+          : '<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />';
+      };
+
+      function validateEmailInput(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
+      }
+
+      window.handleForgot = async function (e) {
+        e.preventDefault();
+        const email = document.getElementById("id-input").value.trim();
+        if (!email) {
+          showErr(
+            "Enter your email address first, then click Forgot password.",
+          );
+          return;
+        }
+        if (!validateEmailInput(email)) {
+          showErr("Please enter a valid email address.");
+          return;
+        }
+        try {
+          await sendPasswordResetEmail(auth, email);
+          hideErr();
+          alert(
+            "Password reset email sent to " + email + ". Check your inbox.",
+          );
+        } catch (err) {
+          showErr(err.message);
+        }
+      };
+
+      // ═══════════════════════════════════════════
+      // MAIN LOGIN — Firebase Auth (email + password)
+      // ═══════════════════════════════════════════
+      window.handleLogin = async function () {
+        const email = document.getElementById("id-input").value.trim();
+        const password = document.getElementById("pw-input").value.trim();
+
+        if (!email) {
+          showErr("Please enter your email address.");
+          return;
+        }
+        if (!validateEmailInput(email)) {
+          showErr("Please enter a valid email address.");
+          return;
+        }
+        if (!password || password.length < 6) {
+          showErr("Please enter a password with at least 6 characters.");
+          return;
+        }
+
+        hideErr();
+        setBusy(true);
+
+        try {
+          // 1. Sign in with Firebase Auth
+          let loginPassword = password;
+          if (currentRole === "student") {
+            loginPassword = password.toUpperCase();
+          }
+
+          const cred = await signInWithEmailAndPassword(
+            auth,
+            email,
+            loginPassword,
+          );
+          const uid = cred.user.uid;
+
+          // 2. Fetch user (Try UID first, then email fallback for pre-registered users)
+          let userData = null;
+          const userSnap = await getDoc(doc(db, "users", uid));
+
+          if (userSnap.exists()) {
+            userData = userSnap.data();
+          } else {
+            // Fallback: search by email/parent_email if UID doc doesn't exist yet
+            const emailField =
+              currentRole === "student" ? "parent_email" : "email";
+            const q = query(
+              collection(db, "users"),
+              where(emailField, "==", email),
+              limit(1),
+            );
+            const querySnap = await getDocs(q);
+            if (!querySnap.empty) {
+              userData = querySnap.docs[0].data();
+            }
+          }
+
+          if (!userData) {
+            throw new Error(
+              "Your account was not found in the system. Contact the school office.",
+            );
+          }
+          const role = userData.role || "student";
+
+          // 3. Verify role matches the selected card
+          if (role !== currentRole) {
+            throw new Error(
+              `This account is registered as a "${role}". Please select the correct role above.`,
+            );
+          }
+
+          const session = {
+            uid,
+            role,
+            full_name:
+              userData.full_name ||
+              userData.fullName ||
+              cred.user.displayName ||
+              "User",
+            email: userData.email || email,
+            adm_number: userData.adm_number || "",
+            class_stream: userData.class_stream || "",
+            photo_url: userData.photo_url || cred.user.photoURL || "",
+            issuedAt: Date.now(),
+            expiresAt: Date.now() + 8 * 60 * 60 * 1000,
+          };
+          localStorage.setItem("santaprisSession", JSON.stringify(session));
+
+          // 5. Redirect to correct portal
+          const portal = ROLE_CONFIG[role]?.portal || "student-portal.html";
+          window.location.href = portal;
+        } catch (err) {
+          console.error("Login error:", err);
+          let msg = err.message;
+          // Make Firebase error messages friendlier
+          if (
+            msg.includes("wrong-password") ||
+            msg.includes("invalid-credential")
+          )
+            msg = "Incorrect password. Please try again.";
+          if (msg.includes("user-not-found") || msg.includes("no user"))
+            msg = "No account found with that email address.";
+          if (msg.includes("invalid-email"))
+            msg = "Please enter a valid email address.";
+          if (msg.includes("too-many-requests"))
+            msg =
+              "Too many failed attempts. Please wait a moment and try again.";
+          showErr(msg);
+          setBusy(false);
+        }
+      };
+
+      // ═══════════════════════════════════════════
+      // GOOGLE LOGIN
+      // ═══════════════════════════════════════════
+      window.handleGoogleLogin = async function () {
+        hideErr();
+        setBusy(true);
+        try {
+          const provider = new GoogleAuthProvider();
+          const result = await signInWithPopup(auth, provider);
+          const uid = result.user.uid;
+          const email = result.user.email;
+
+          // Try UID lookup first, then email fallback
+          let userSnap = await getDoc(doc(db, "users", uid));
+          let userData = null;
+
+          if (userSnap.exists()) {
+            userData = userSnap.data();
+          } else {
+            const emailField =
+              currentRole === "student" ? "parent_email" : "email";
+            const q = query(
+              collection(db, "users"),
+              where(emailField, "==", email),
+              limit(1),
+            );
+            const querySnap = await getDocs(q);
+            if (!querySnap.empty) {
+              userData = querySnap.docs[0].data();
+            }
+          }
+
+          if (!userData) {
+            throw new Error(
+              "Your Google account is not linked to a portal account. Contact the school.",
+            );
+          }
+          const role = userData.role || "student";
+
+          if (role !== currentRole) {
+            throw new Error(
+              `This Google account is linked to the "${role}" portal. Select the correct role.`,
+            );
+          }
+
+          const session = {
+            uid,
+            role,
+            full_name: userData.full_name || result.user.displayName || "User",
+            email: userData.email || result.user.email,
+            adm_number: userData.adm_number || "",
+            class_stream: userData.class_stream || "",
+            photo_url: userData.photo_url || result.user.photoURL || "",
+            issuedAt: Date.now(),
+            expiresAt: Date.now() + 8 * 60 * 60 * 1000,
+          };
+          localStorage.setItem("santaprisSession", JSON.stringify(session));
+          window.location.href =
+            ROLE_CONFIG[role]?.portal || "student-portal.html";
+        } catch (err) {
+          let msg = err.message;
+          if (msg.includes("popup-closed")) msg = "Sign-in was cancelled.";
+          showErr(msg);
+          setBusy(false);
+        }
+      };
+
+      // ═══════════════════════════════════════════
+      // Password strength feedback
+      const pwInput = document.getElementById("pw-input");
+      const strengthBar = document.getElementById("strength-bar");
+      const strengthText = document.getElementById("strength-text");
+      if (pwInput && strengthBar && strengthText) {
+        pwInput.addEventListener("input", () => {
+          const value = pwInput.value;
+          let score = 0;
+          if (value.length >= 6) score += 1;
+          if (value.length >= 10) score += 1;
+          if (/[A-Z]/.test(value) && /[0-9]/.test(value)) score += 1;
+          const widths = [0, 34, 67, 100];
+          const labels = [
+            "Use at least 6 characters for your password.",
+            "Password length is acceptable.",
+            "Password strength is improving.",
+            "Good password strength.",
+          ];
+          strengthBar.style.width = `${widths[score]}%`;
+          strengthBar.style.background = score <= 1 ? "#C96B3D" : score === 2 ? "#B28A2E" : "#1F5D42";
+          strengthText.textContent = labels[score];
+        });
+      }
+
+      // INIT — sync labels with the default active role
+      // and allow submitting the form by pressing Enter
+      // ═══════════════════════════════════════════
+      window.addEventListener("DOMContentLoaded", () => {
+        const activeCard = document.querySelector(".role-card.active");
+        if (activeCard) {
+          window.setRole(activeCard.dataset.role, activeCard);
+        }
+        document.getElementById("id-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") window.handleLogin();
+        });
+        document.getElementById("pw-input").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") window.handleLogin();
+        });
+      });
+    </script>
+  </body>
+</html>

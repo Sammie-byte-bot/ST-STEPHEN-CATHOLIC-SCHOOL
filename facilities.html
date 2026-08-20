@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facilities | St. Stephen Catholic School</title>
+    <meta
+      name="description"
+      content="Explore the facilities at St. Stephen Catholic School, including classrooms, learning spaces, sanitation facilities and a safe day-school environment."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: "#0B2D4D",
+                800: "#08223A",
+                700: "#123E63",
+                600: "#1B527F",
+              },
+              gold: { DEFAULT: "#1F5D42", light: "#3C8764", pale: "#EAF5EE" },
+              cream: "#FFF9F0",
+              slate2: "#5A5360",
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', "Georgia", "serif"],
+              sans: ['"DM Sans"', "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      :root {
+        --navy: #0b2d4d;
+        --gold: #1f5d42;
+        --gold-light: #3c8764;
+        --cream: #f4ede3;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: linear-gradient(180deg, #f4ede3 0%, #fffbf6 100%);
+        color: var(--navy);
+      }
+
+      /* Nav */
+      .nav-scrolled {
+        background: rgba(11, 45, 77, 0.97) !important;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: 0.3s;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Gold divider */
+      .gold-line {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        border-radius: 2px;
+      }
+
+      /* Page header for inner pages */
+      .page-header {
+        padding: 140px 0 80px;
+        min-height: 420px;
+      }
+
+      /* Mobile menu */
+      #mobile-menu {
+        transition:
+          max-height 0.4s ease,
+          opacity 0.4s ease;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+      }
+      #mobile-menu.open {
+        max-height: 500px;
+        opacity: 1;
+      }
+      /* Premium campus experience */
+      .premium-media {
+        position: relative;
+        cursor: zoom-in;
+        isolation: isolate;
+      }
+      .premium-media::after {
+        content: "View image";
+        position: absolute;
+        inset: auto 1rem 1rem auto;
+        z-index: 2;
+        padding: 0.45rem 0.7rem;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 999px;
+        background: rgba(11, 45, 77, 0.78);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: 0.3s ease;
+        pointer-events: none;
+      }
+      .premium-media:hover::after,
+      .premium-media:focus-visible::after {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .facility-card {
+        box-shadow: 0 10px 30px rgba(11, 45, 77, 0.06);
+      }
+      .facility-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(31, 93, 66, 0.22);
+        box-shadow: 0 20px 44px rgba(11, 45, 77, 0.12);
+      }
+      .campus-stat {
+        position: relative;
+        overflow: hidden;
+      }
+      .campus-stat::before {
+        content: "";
+        position: absolute;
+        top: -2rem;
+        right: -2rem;
+        width: 5rem;
+        height: 5rem;
+        border-radius: 999px;
+        background: rgba(60, 135, 100, 0.1);
+      }
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 80;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #1f5d42, #3c8764);
+        transition: width 0.1s linear;
+      }
+      #lightbox.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #back-to-top.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4"
+    >
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div
+            class="w-10 h-10 rounded-full bg-gold flex items-center justify-center shadow-lg"
+          >
+            <span class="text-white font-serif font-bold text-lg">S</span>
+          </div>
+          <div>
+            <div class="text-white font-serif font-bold text-lg leading-tight">
+              St. Stephen Catholic
+            </div>
+            <div class="text-gold-light text-xs tracking-widest uppercase">
+              School
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a
+            href="index.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >Home</a
+          >
+          <a
+            href="about.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >About</a
+          >
+          <a
+            href="academics.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >Academics</a
+          >
+          <a
+            href="admissions.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >Admissions</a
+          >
+          <a
+            href="facilities.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >Facilities</a
+          >
+          <a
+            href="gallery.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >Gallery</a
+          >
+          <a
+            href="contact.html"
+            class="nav-link text-white/90 hover:text-gold text-sm font-medium transition-colors"
+            >Contact</a
+          >
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a
+            href="login.html"
+            class="text-gold border border-gold/50 px-4 py-2 rounded text-sm font-medium hover:bg-gold hover:text-white transition-all"
+            >Portal Login</a
+          >
+          <a
+            href="admissions.html"
+            class="bg-gold text-white px-5 py-2 rounded text-sm font-semibold hover:bg-gold-light transition-all shadow-lg"
+            >Join Our School</a
+          >
+        </div>
+
+        <!-- Mobile toggle -->
+        <button
+          id="menu-btn"
+          onclick="toggleMenu()"
+          class="lg:hidden text-white p-2"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="lg:hidden bg-navy/97 backdrop-blur-md px-6">
+        <div class="py-4 flex flex-col gap-3 border-t border-white/10 mt-3">
+          <a
+            href="index.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >Home</a
+          >
+          <a
+            href="about.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >About</a
+          >
+          <a
+            href="academics.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >Academics</a
+          >
+          <a
+            href="admissions.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >Admissions</a
+          >
+          <a
+            href="facilities.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >Facilities</a
+          >
+          <a
+            href="gallery.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >Gallery</a
+          >
+          <a
+            href="contact.html"
+            onclick="toggleMenu()"
+            class="text-white/90 py-2 text-sm font-medium"
+            >Contact</a
+          >
+          <div class="flex gap-3 pt-2">
+            <a
+              href="login.html"
+              class="flex-1 text-center border border-gold/50 text-gold py-2 rounded text-sm"
+              >Portal Login</a
+            >
+            <a
+              href="admissions.html"
+              onclick="toggleMenu()"
+              class="flex-1 text-center bg-gold text-white py-2 rounded text-sm font-semibold"
+              >Join Us</a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div
+        class="page-header text-center relative overflow-hidden"
+        style="
+          background:
+            linear-gradient(
+              135deg,
+              rgba(11, 45, 77, 0.92) 0%,
+              rgba(11, 45, 77, 0.75) 100%
+            ),
+            url(&quot;https://images.unsplash.com/photo-1562774053-701939374585?w=1600&q=80&quot;)
+              center/cover no-repeat;
+        "
+      >
+        <div class="max-w-3xl mx-auto px-6 relative z-10">
+          <p
+            class="text-gold text-sm font-semibold tracking-widest uppercase mb-3"
+          >
+            Our Campus
+          </p>
+          <h1 class="font-serif text-5xl md:text-6xl font-bold text-white mb-4">
+            Our Facilities
+          </h1>
+          <p class="text-white/70 text-lg">
+            Every space at our Kairi campus supports learning, growth, and
+            belonging.
+          </p>
+        </div>
+      </div>
+
+      <section class="relative z-10 -mt-12 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              class="campus-stat bg-white rounded-2xl p-5 border border-gray-100 shadow-xl"
+            >
+              <div
+                class="text-gold text-xs font-bold uppercase tracking-widest mb-2"
+              >
+                Learning spaces
+              </div>
+              <div class="text-navy font-serif text-3xl font-bold">11</div>
+              <div class="text-slate2 text-sm mt-1">
+                Classrooms serving our learners
+              </div>
+            </div>
+            <div
+              class="campus-stat bg-white rounded-2xl p-5 border border-gray-100 shadow-xl"
+            >
+              <div
+                class="text-gold text-xs font-bold uppercase tracking-widest mb-2"
+              >
+                Learning journey
+              </div>
+              <div class="text-navy font-serif text-3xl font-bold">
+                Grade 1–8
+              </div>
+              <div class="text-slate2 text-sm mt-1">
+                CBC learning areas in a day-school setting
+              </div>
+            </div>
+            <div
+              class="campus-stat bg-white rounded-2xl p-5 border border-gray-100 shadow-xl"
+            >
+              <div
+                class="text-gold text-xs font-bold uppercase tracking-widest mb-2"
+              >
+                Recognition
+              </div>
+              <div class="text-navy font-serif text-3xl font-bold">KNEC</div>
+              <div class="text-slate2 text-sm mt-1">
+                Registered school in Gatundu North
+              </div>
+            </div>
+            <div
+              class="campus-stat bg-white rounded-2xl p-5 border border-gray-100 shadow-xl"
+            >
+              <div
+                class="text-gold text-xs font-bold uppercase tracking-widest mb-2"
+              >
+                Campus life
+              </div>
+              <div class="text-navy font-serif text-3xl font-bold">
+                Day school
+              </div>
+              <div class="text-slate2 text-sm mt-1">
+                Ordinary mixed day-school environment
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 fade-up">
+            <div
+              class="facility-card bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
+            >
+              <div
+                class="h-48 overflow-hidden premium-media group"
+                onclick="openLightbox(this)"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    openLightbox(this);
+                  }
+                "
+                role="button"
+                tabindex="0"
+                aria-label="Open facility image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80"
+                  alt="Classrooms"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                  Classrooms
+                </h3>
+                <p class="text-slate2 text-sm">
+                  11 classrooms serve our learners, supporting a low
+                  pupil-to-classroom ratio and individual attention for every
+                  child.
+                </p>
+              </div>
+            </div>
+            <div
+              class="facility-card bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
+            >
+              <div
+                class="h-48 overflow-hidden premium-media group"
+                onclick="openLightbox(this)"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    openLightbox(this);
+                  }
+                "
+                role="button"
+                tabindex="0"
+                aria-label="Open facility image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80"
+                  alt="Learning"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                  CBC Learning Areas
+                </h3>
+                <p class="text-slate2 text-sm">
+                  Instruction spans the required CBC learning areas from Grade 1
+                  through Standard 8, in a day-school setting.
+                </p>
+              </div>
+            </div>
+            <div
+              class="facility-card bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
+            >
+              <div
+                class="h-48 overflow-hidden premium-media group"
+                onclick="openLightbox(this)"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    openLightbox(this);
+                  }
+                "
+                role="button"
+                tabindex="0"
+                aria-label="Open facility image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80"
+                  alt="School grounds"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                  Day-School Campus
+                </h3>
+                <p class="text-slate2 text-sm">
+                  A mixed, ordinary day school within Kairi, Chania Ward,
+                  Gatundu North Constituency.
+                </p>
+              </div>
+            </div>
+            <div
+              class="facility-card bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
+            >
+              <div
+                class="h-48 overflow-hidden premium-media group"
+                onclick="openLightbox(this)"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    openLightbox(this);
+                  }
+                "
+                role="button"
+                tabindex="0"
+                aria-label="Open facility image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80"
+                  alt="Play area"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                  Play & Activity Space
+                </h3>
+                <p class="text-slate2 text-sm">
+                  Space for co-curricular and physical activities as part of the
+                  CBC programme.
+                </p>
+              </div>
+            </div>
+            <div
+              class="facility-card bg-white rounded-2xl overflow-hidden border border-gray-100 transition-all duration-300 hover:shadow-xl"
+            >
+              <div
+                class="h-48 overflow-hidden premium-media group"
+                onclick="openLightbox(this)"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    openLightbox(this);
+                  }
+                "
+                role="button"
+                tabindex="0"
+                aria-label="Open facility image"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80"
+                  alt="Sanitation"
+                  class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                  Sanitation Facilities
+                </h3>
+                <p class="text-slate2 text-sm">
+                  4 boys' toilets, 4 girls' toilets, and 1 teachers' toilet,
+                  kept clean and well-maintained across the campus.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-navy rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl"
+            >
+              <div class="p-8 flex flex-col h-full justify-between">
+                <div>
+                  <div
+                    class="w-14 h-14 rounded-2xl bg-gold/20 flex items-center justify-center mb-5 text-2xl"
+                  >
+                    🏫
+                  </div>
+                  <h3 class="font-serif text-xl font-bold text-white mb-3">
+                    KNEC-Registered School
+                  </h3>
+                  <p class="text-white/60 text-sm">
+                    Registered under KNEC Centre Code 11236195, Gatundu North
+                    Sub-County code 11236.
+                  </p>
+                </div>
+                <div class="mt-5 pt-5 border-t border-white/10">
+                  <div class="text-gold font-bold text-sm">
+                    Grade 1 – Standard 8
+                  </div>
+                  <div class="text-white/50 text-xs">
+                    Ordinary Mixed Day School
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="relative overflow-hidden bg-[#F4FAF6] py-24">
+        <div
+          class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#3C8764]/10 blur-3xl"
+        ></div>
+        <div
+          class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#0B2D4D]/10 blur-3xl"
+        ></div>
+        <div class="max-w-7xl mx-auto px-6 relative">
+          <div class="max-w-2xl mb-12">
+            <div class="gold-line mb-5"></div>
+            <p
+              class="text-gold text-sm font-semibold tracking-widest uppercase mb-3"
+            >
+              Designed for belonging
+            </p>
+            <h2
+              class="font-serif text-4xl md:text-5xl font-bold text-navy mb-4"
+            >
+              A campus that feels considered.
+            </h2>
+            <p class="text-slate2 text-lg leading-relaxed">
+              From purposeful classrooms to spaces for play, movement, and care,
+              the campus experience is shaped around the everyday needs of
+              learners.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-white border border-white p-7 shadow-lg">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#EAF5EE] text-gold flex items-center justify-center text-xl mb-5"
+              >
+                ✦
+              </div>
+              <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                Purposeful learning
+              </h3>
+              <p class="text-slate2 text-sm leading-relaxed">
+                Spaces are arranged to make learning feel focused, welcoming,
+                and connected to the wider school day.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white border border-white p-7 shadow-lg">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#EAF5EE] text-gold flex items-center justify-center text-xl mb-5"
+              >
+                ↗
+              </div>
+              <h3 class="font-serif text-xl font-bold text-navy mb-2">
+                Room to grow
+              </h3>
+              <p class="text-slate2 text-sm leading-relaxed">
+                Learning, activity, and social spaces work together to support
+                confidence, curiosity, and character.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-[#0B2D4D] p-7 shadow-lg">
+              <div
+                class="w-12 h-12 rounded-2xl bg-white/10 text-[#3C8764] flex items-center justify-center text-xl mb-5"
+              >
+                ✓
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-2">
+                See it for yourself
+              </h3>
+              <p class="text-white/65 text-sm leading-relaxed mb-6">
+                Explore the gallery or begin an admissions enquiry to take the
+                next step.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="gallery.html"
+                  class="inline-flex items-center rounded-full bg-[#1F5D42] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3C8764] transition"
+                  >View gallery</a
+                >
+                <a
+                  href="admissions.html"
+                  class="inline-flex items-center rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 transition"
+                  >Admissions</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-navy text-white">
+      <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-5">
+            <div
+              class="w-10 h-10 rounded-full bg-gold flex items-center justify-center shadow-lg"
+            >
+              <span class="text-white font-serif font-bold text-lg">S</span>
+            </div>
+            <div>
+              <div
+                class="text-white font-serif font-bold text-lg leading-tight"
+              >
+                St. Stephen Catholic
+              </div>
+              <div class="text-gold/70 text-xs tracking-widest uppercase">
+                School
+              </div>
+            </div>
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed mb-5">
+            Growing in faith, knowledge, and character in Kairi, Gatundu North,
+            Kiambu County.
+          </p>
+          <div class="flex gap-3">
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-gold transition-all flex items-center justify-center"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#25D366] transition-all flex items-center justify-center"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#E1306C] transition-all flex items-center justify-center"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h4
+            class="font-semibold text-white mb-4 text-sm uppercase tracking-wider"
+          >
+            Quick Links
+          </h4>
+          <ul class="space-y-2.5 text-sm text-white/50">
+            <li>
+              <a href="index.html" class="hover:text-gold transition-colors"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a href="about.html" class="hover:text-gold transition-colors"
+                >About Us</a
+              >
+            </li>
+            <li>
+              <a href="academics.html" class="hover:text-gold transition-colors"
+                >Academics</a
+              >
+            </li>
+            <li>
+              <a
+                href="admissions.html"
+                class="hover:text-gold transition-colors"
+                >Admissions</a
+              >
+            </li>
+            <li>
+              <a href="gallery.html" class="hover:text-gold transition-colors"
+                >Gallery</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4
+            class="font-semibold text-white mb-4 text-sm uppercase tracking-wider"
+          >
+            Portals
+          </h4>
+          <ul class="space-y-2.5 text-sm text-white/50">
+            <li>
+              <a href="login.html" class="hover:text-gold transition-colors"
+                >Student Portal</a
+              >
+            </li>
+            <li>
+              <a href="login.html" class="hover:text-gold transition-colors"
+                >Teacher Portal</a
+              >
+            </li>
+            <li>
+              <a href="login.html" class="hover:text-gold transition-colors"
+                >Director's Panel</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-gold transition-colors"
+                >Parent Resources</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4
+            class="font-semibold text-white mb-4 text-sm uppercase tracking-wider"
+          >
+            Contact Us
+          </h4>
+          <div class="space-y-3 text-sm text-white/50">
+            <div class="flex gap-2">
+              <span class="text-gold mt-0.5">📍</span
+              ><span
+                >Kairi, Gatundu North Sub-County, Kiambu County, Kenya</span
+              >
+            </div>
+            <div class="flex gap-2">
+              <span class="text-gold">📞</span
+              ><a
+                href="tel:+254723300861"
+                class="hover:text-gold transition-colors"
+                >0723 300 861</a
+              >
+            </div>
+            <div class="flex gap-2">
+              <span class="text-gold">ℹ️</span
+              ><span>Email not publicly listed — call to confirm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div
+          class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-white/30 text-xs"
+        >
+          <span
+            >© 2026 St. Stephen Catholic School, Kairi, Gatundu North, Kiambu
+            County. All rights reserved.</span
+          >
+          <span>Designed with ❤️ for excellence in education</span>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/254723300861?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20St.%20Stephen%20Catholic%20School"
+      target="_blank"
+      class="whatsapp-float"
+    >
+      <div class="whatsapp-btn">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+          />
+        </svg>
+      </div>
+    </a>
+
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[90] flex items-center justify-center bg-[#071C30]/90 p-5 opacity-0 pointer-events-none transition-opacity duration-300"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Facility image preview"
+    >
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="absolute top-5 right-5 h-11 w-11 rounded-full bg-white/10 text-white text-2xl hover:bg-white/20 transition"
+        aria-label="Close image preview"
+      >
+        ×
+      </button>
+      <figure class="max-w-5xl w-full">
+        <img
+          id="lightbox-image"
+          src=""
+          alt=""
+          class="max-h-[78vh] w-full object-contain rounded-2xl shadow-2xl"
+        />
+        <figcaption
+          id="lightbox-caption"
+          class="mt-4 text-center text-white/80 text-sm"
+        ></figcaption>
+      </figure>
+    </div>
+    <button
+      id="back-to-top"
+      type="button"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      class="fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full bg-[#1F5D42] text-white shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-[#3C8764]"
+      aria-label="Back to top"
+    >
+      ↑
+    </button>
+
+    <script>
+      // Navbar scroll effect
+      // Premium scroll progress and back-to-top behavior
+      const scrollProgress = document.getElementById("scroll-progress");
+      const backToTop = document.getElementById("back-to-top");
+      function updateScrollChrome() {
+        const maxScroll =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+        if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+        if (backToTop) backToTop.classList.toggle("show", window.scrollY > 520);
+      }
+      window.addEventListener("scroll", updateScrollChrome, { passive: true });
+      updateScrollChrome();
+
+      // Facility image lightbox
+      function openLightbox(media) {
+        const image = media.querySelector("img");
+        const lightbox = document.getElementById("lightbox");
+        const target = document.getElementById("lightbox-image");
+        const caption = document.getElementById("lightbox-caption");
+        if (!image || !lightbox || !target) return;
+        target.src = image.src;
+        target.alt = image.alt || "Facility image";
+        if (caption)
+          caption.textContent =
+            image.alt || "St. Stephen Catholic School facility";
+        lightbox.classList.add("open");
+        document.body.classList.add("overflow-hidden");
+      }
+      function closeLightbox() {
+        const lightbox = document.getElementById("lightbox");
+        if (lightbox) lightbox.classList.remove("open");
+        document.body.classList.remove("overflow-hidden");
+      }
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+      });
+      document
+        .getElementById("lightbox")
+        ?.addEventListener("click", (event) => {
+          if (event.target.id === "lightbox") closeLightbox();
+        });
+
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (window.scrollY > 60) nav.classList.add("nav-scrolled");
+        else nav.classList.remove("nav-scrolled");
+      });
+
+      // Mobile menu
+      function toggleMenu() {
+        document.getElementById("mobile-menu").classList.toggle("open");
+      }
+
+      // Fade up on scroll
+      function observeFadeUps() {
+        const els = document.querySelectorAll(".fade-up");
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e, i) => {
+              if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add("visible"), i * 100);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+
+      // Trigger initial animations
+      setTimeout(observeFadeUps, 300);
+    </script>
+  </body>
+</html>
